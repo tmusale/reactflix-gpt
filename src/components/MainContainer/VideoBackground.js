@@ -5,6 +5,7 @@ import useMovieTrailer from "../../hooks/useMovieTrailer";
 function VideoBackground({ movieId }) {
   useMovieTrailer(movieId);
   const trailerVideo = useSelector((store) => store.movies?.trailerVideo);
+  console.log("trailerVideo", trailerVideo);
 
   return (
     <div className="w-screen">

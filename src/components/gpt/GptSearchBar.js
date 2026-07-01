@@ -1,29 +1,33 @@
 import React, { useRef } from "react";
 import { useSelector } from "react-redux";
 import lang from "../../utils/languageConstants";
-import { useGptSearchMovies } from "../../hooks/useGptSearchMovies";
 
-const GptSearchBar = () => {
+const GptSearchBar = ({ onSearch, disabled }) => {
   const langKey = useSelector((store) => store.config.lang);
   const searchText = useRef(null);
-
-  const [handleGPTSearchClick] = useGptSearchMovies();
 
   return (
     <div className="pt-[55%] md:pt-[15%] flex justify-center">
       <form
         className="w-full md:w-1/2 bg-black grid grid-cols-12 rounded-lg"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!disabled) onSearch(searchText);
+        }}
       >
         <input
           ref={searchText}
-          className="p-4 m-4 col-span-9 rounded-lg"
+          className="p-4 m-4 col-span-9 rounded-lg bg-slate-900 text-white placeholder-gray-400"
           type="text"
           placeholder={lang[langKey].gptSearchPlaceholder}
+          disabled={disabled}
         />
         <button
-          className="col-span-3 text-white bg-red-700 m-4 px-4 py-2 rounded-lg"
-          onClick={() => handleGPTSearchClick(searchText)}
+          type="submit"
+          disabled={disabled}
+          className={`col-span-3 text-white m-4 px-4 py-2 rounded-lg ${
+            disabled ? "bg-gray-600" : "bg-red-700"
+          }`}
         >
           {lang[langKey].search}
         </button>

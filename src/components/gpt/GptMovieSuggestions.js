@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import MovieList from "../secondaryContainer/MovieList";
+import MovieList from "../SecondaryContainer/MovieList";
 
 const GptMovieSuggestions = () => {
   const gpt = useSelector((store) => store.gpt);

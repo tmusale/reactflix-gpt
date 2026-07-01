@@ -12,7 +12,7 @@ const MainContainer = () => {
   return (
     <div className="pt-[30%] bg-black md:pt-0 h-screen">
       <VideoTitle title={original_title} overview={overview} />
-      <VideoBackground movieId={id}/>
+      <VideoBackground movieId={id} />
     </div>
   );
 };
