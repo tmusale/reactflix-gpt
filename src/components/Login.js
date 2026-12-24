@@ -9,7 +9,6 @@ import {
 import { auth } from "../utils/firebase";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
-import { AVATAR_URL } from "../utils/constants";
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -45,7 +44,6 @@ const Login = () => {
         .then(() => {
           updateProfile(auth.currentUser, {
             displayName: name.current.value,
-            photoURL: AVATAR_URL,
           })
             .then(() => {
               const { uid, email, displayName, photoURL } = auth.currentUser;
@@ -83,49 +81,50 @@ const Login = () => {
   };
 
   return (
-    <div>
+    <div className="min-h-screen bg-gradient-to-br from-red-950/70 via-ink to-ink">
       <Header />
-      <div className="fixed inset-0 bg-gradient-to-br from-red-950 via-black to-black" />
-      <form
-        onSubmit={(e) => e.preventDefault()}
-        className="absolute w-3/4 md:w-4/12 bg-black text-white my-36 p-10 mx-auto right-0 left-0 rounded-lg opacity-85"
-      >
-        <h1 className="text-3xl font-bold mb-8">
-          {isSignInForm ? "Sign In" : "Sign Up"}
-        </h1>
-        {!isSignInForm && (
-          <input
-            ref={name}
-            type="text"
-            placeholder="Full Name"
-            className="p-4 my-4 w-full bg-gray-700 rounded-md"
-          />
-        )}
-        <input
-          ref={email}
-          type="text"
-          placeholder="Email Address"
-          className="p-4 my-4 w-full bg-gray-700 rounded-md"
-        />
-        <input
-          ref={password}
-          type="password"
-          placeholder="Password"
-          className="p-4 my-4 w-full bg-gray-700 rounded-md"
-        />
-        <p className="text-red-500 font-bold text-lg py-2">{errorMessage}</p>
-        <button
-          className="p-4 my-4 w-full bg-red-700 rounded-md"
-          onClick={handleButtonClick}
+      <main className="flex min-h-screen items-center justify-center px-4 py-24">
+        <form
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleButtonClick();
+          }}
+          className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-white/10 bg-black/70 p-8 shadow-2xl backdrop-blur"
         >
-          {isSignInForm ? "Sign In" : "Sign Up"}
-        </button>
-        <p className="py-4 cursor-pointer" onClick={toggleSignInForm}>
-          {isSignInForm
-            ? "New to Reactflix? Sign Up Now."
-            : "Already Registered? Sign In Now."}
-        </p>
-      </form>
+          <h1 className="text-2xl font-bold">
+            {isSignInForm ? "Sign In" : "Sign Up"}
+          </h1>
+          {!isSignInForm && (
+            <input ref={name} type="text" aria-label="Full name" autoComplete="name" placeholder="Full Name" className="field" />
+          )}
+          <input ref={email} type="email" aria-label="Email address" autoComplete="email" placeholder="Email Address" className="field" />
+          <input
+            ref={password}
+            type="password"
+            aria-label="Password"
+            autoComplete={isSignInForm ? "current-password" : "new-password"}
+            placeholder="Password"
+            className="field"
+          />
+          {errorMessage && (
+            <p role="alert" className="text-sm text-red-400">
+              {errorMessage}
+            </p>
+          )}
+          <button type="submit" className="btn-primary h-12">
+            {isSignInForm ? "Sign In" : "Sign Up"}
+          </button>
+          <button type="button" className="text-sm text-gray-300 hover:text-white" onClick={toggleSignInForm}>
+            {isSignInForm
+              ? "New to Reactflix? Sign Up Now."
+              : "Already Registered? Sign In Now."}
+          </button>
+          <p className="text-center text-xs text-gray-500">
+            Portfolio demo, not affiliated with Netflix. Don't use a real password.
+          </p>
+        </form>
+      </main>
     </div>
   );
 };

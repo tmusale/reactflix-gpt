@@ -1,3 +1,45 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink text-white antialiased;
+  }
+}
+
+@layer components {
+  /* Header and page content share this, so their edges line up. */
+  .page-x {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-8;
+  }
+
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold sm:px-4 sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
+  }
+
+  .btn-primary {
+    @apply btn bg-red-600 text-white hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-black hover:bg-white/85;
+  }
+
+  .btn-glass {
+    @apply btn border border-white/15 bg-white/10 text-white backdrop-blur hover:bg-white/20;
+  }
+
+  .field {
+    @apply h-12 w-full rounded-md border border-white/10 bg-white/5 px-4 text-white placeholder-gray-400 focus:border-white/40 focus:outline-none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

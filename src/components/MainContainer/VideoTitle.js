@@ -1,19 +1,26 @@
 import { faInfoCircle, faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
+import { Link } from "react-router-dom";
 
-function VideoTitle({ title, overview }) {
+function VideoTitle({ movieId, title, overview }) {
   return (
-    <div className="pt-[15%] px-6 md:px-12 absolute text-white w-screen aspect-video bg-gradient-to-r from-black">
-      <h1 className="text-2xl md:text-6xl font-bold">{title}</h1>
-      <p className="hidden md:inline-block py-6 text-lg w-2/4">{overview}</p>
-      <div className="flex gap-3 my-4 md:m-0">
-        <button className="bg-white py-2 md:py-4 px-6 md:px-12 text-xl text-black font-bold rounded-lg hover:bg-opacity-80">
-          <FontAwesomeIcon icon={faPlay} /> Play
-        </button>
-        <button className="hidden md:inline-block bg-gray-500 p-4 px-12 text-xl text-white rounded-lg hover:bg-opacity-80">
-          <FontAwesomeIcon icon={faInfoCircle} /> More Info
-        </button>
+    <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink via-ink/20 to-transparent">
+      <div className="page-x pb-6 md:pb-20">
+        <h1 className="max-w-2xl text-2xl md:text-5xl font-extrabold tracking-tight drop-shadow-lg">
+          {title}
+        </h1>
+        <p className="mt-4 hidden max-w-xl text-base text-gray-200 drop-shadow md:line-clamp-3">
+          {overview}
+        </p>
+        <div className="mt-4 flex gap-3">
+          <Link to={`/movie/${movieId}`} className="btn-light px-6">
+            <FontAwesomeIcon icon={faPlay} /> Play
+          </Link>
+          <Link to={`/movie/${movieId}`} className="btn-glass px-6">
+            <FontAwesomeIcon icon={faInfoCircle} /> More Info
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -35,7 +35,7 @@ const Browse = () => {
         <>
           <MainContainer />
           <SecondaryContainer />
-          <footer className="bg-black text-gray-400 text-xs p-6 text-center">
+          <footer className="page-x border-t border-white/10 py-6 text-center text-xs text-gray-500">
             This product uses the TMDB API but is not endorsed or certified by TMDB.
           </footer>
         </>

@@ -7,34 +7,26 @@ const GptSearchBar = ({ onSearch, disabled }) => {
   const searchText = useRef(null);
 
   return (
-    <div className="pt-[55%] md:pt-[15%] flex justify-center">
-      <form
-        className="w-full md:w-1/2 bg-black grid grid-cols-12 rounded-lg"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!disabled) onSearch(searchText);
-        }}
-      >
-        <input
-          ref={searchText}
-          className="p-4 m-4 col-span-9 rounded-lg bg-slate-900 text-white placeholder-gray-400"
-          type="text"
-          maxLength={150}
-          aria-label="Movie search"
-          placeholder={lang[langKey].gptSearchPlaceholder}
-          disabled={disabled}
-        />
-        <button
-          type="submit"
-          disabled={disabled}
-          className={`col-span-3 text-white m-4 px-4 py-2 rounded-lg ${
-            disabled ? "bg-gray-600" : "bg-red-700"
-          }`}
-        >
-          {lang[langKey].search}
-        </button>
-      </form>
-    </div>
+    <form
+      className="mx-auto flex w-full max-w-2xl gap-2 rounded-xl border border-white/10 bg-black/60 p-2 shadow-2xl backdrop-blur"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!disabled) onSearch(searchText);
+      }}
+    >
+      <input
+        ref={searchText}
+        className="h-12 min-w-0 flex-1 bg-transparent px-3 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none"
+        type="text"
+        maxLength={150}
+        aria-label="Movie search"
+        placeholder={lang[langKey].gptSearchPlaceholder}
+        disabled={disabled}
+      />
+      <button type="submit" disabled={disabled} className="btn-primary h-12 px-6">
+        {lang[langKey].search}
+      </button>
+    </form>
   );
 };
 

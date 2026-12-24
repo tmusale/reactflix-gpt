@@ -1,7 +1,7 @@
 import React from "react";
 
 const Logo = () => (
-  <span className="mx-auto md:mx-0 py-2 text-3xl font-extrabold tracking-wider text-red-600">
+  <span className="text-base font-extrabold tracking-[0.04em] sm:text-xl sm:tracking-[0.15em] md:text-2xl text-red-600">
     REACTFLIX
   </span>
 );

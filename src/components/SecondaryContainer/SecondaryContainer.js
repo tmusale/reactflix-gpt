@@ -6,16 +6,16 @@ function SecondaryContainer() {
   const movies = useSelector((store) => store.movies);
 
   return (
-    <div className="bg-black">
+    <div className="bg-ink pb-8">
       {/***
        * MovieList - Popular
        * MovieList - Now Playing
        * MovieList - Trending
        * MovieList - Horror
        */}
-      <div className="mt-0 md:-mt-48 relative z-20">
+      <div className="relative z-20 md:-mt-10">
         {movies.hasError && (
-          <p role="alert" className="px-6 py-4 text-white">
+          <p role="alert" className="page-x py-4">
             Some movies could not be loaded. Refresh to try again.
           </p>
         )}

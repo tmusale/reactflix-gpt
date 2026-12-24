@@ -12,15 +12,15 @@ const GptSearchPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-950 via-black to-black">
-      <div className="p-4">
+    <main className="min-h-screen bg-gradient-to-b from-red-950/60 via-ink to-ink pb-12 pt-32">
+      <div className="page-x">
         <GptSearchBar onSearch={search} disabled={isLoading} />
-        <p role="status" className="text-center text-white mt-4">
+        <p role="status" className="mt-4 min-h-[1.5rem] text-center text-gray-300">
           {isLoading ? "Finding movies..." : message}
         </p>
       </div>
       <GptMovieSuggestions />
-    </div>
+    </main>
   );
 };
 
