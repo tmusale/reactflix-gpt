@@ -19,6 +19,8 @@ const GptSearchBar = ({ onSearch, disabled }) => {
           ref={searchText}
           className="p-4 m-4 col-span-9 rounded-lg bg-slate-900 text-white placeholder-gray-400"
           type="text"
+          maxLength={150}
+          aria-label="Movie search"
           placeholder={lang[langKey].gptSearchPlaceholder}
           disabled={disabled}
         />

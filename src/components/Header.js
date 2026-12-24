@@ -4,7 +4,8 @@ import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addUser, removeUser } from "../utils/userSlice";
-import { AVATAR_URL, LOGO_URL, SUPPORTED_LANGUAGES } from "../utils/constants";
+import { AVATAR_URL, SUPPORTED_LANGUAGES } from "../utils/constants";
+import Logo from "./Logo";
 import { toggleGptSearchView } from "../utils/gptSlice";
 import { changeLanguage } from "../utils/configSlice";
 
@@ -42,7 +43,7 @@ const Header = () => {
 
     // Unsuscribe when component unmount
     return () => unsubscribe();
-  }, []);
+  }, [dispatch, navigate]);
 
   const handleGptSearchClick = () => {
     dispatch(toggleGptSearchView());
@@ -54,19 +55,24 @@ const Header = () => {
 
   return (
     <div className="absolute w-screen px-8 py-2 bg-gradient-to-b from-black z-10 flex flex-col md:flex-row justify-between">
-      <img className="w-44 mx-auto md:mx-0" src={LOGO_URL} alt="logo" />
+      <Logo />
       {user && (
         <div className="p-2 flex justify-between">
           <button
             className="bg-purple-800 py-2 px-4 mx-4 my-2 text-white rounded-lg"
             onClick={handleGptSearchClick}
           >
-            {showGptSearch ? "Home Page" : "GPT Search"}
+            {showGptSearch ? "Home Page" : "AI Search"}
           </button>
           <img
             className="w-14 h-14 hidden md:inline-block"
             alt="user-icon"
-            src={user.photoUrl ? user.photoUrl : AVATAR_URL}
+            src={
+              // Older accounts were saved with a third-party image link.
+              !user.photoURL || user.photoURL.includes("pinimg.com")
+                ? AVATAR_URL
+                : user.photoURL
+            }
           />
           <button
             onClick={handleSignOut}

@@ -8,8 +8,12 @@ const moviesSlice = createSlice({
     topRatedMovies: null,
     upcomingMovies: null,
     trailerVideo: null,
+    hasError: false,
   },
   reducers: {
+    setMoviesError: (state) => {
+      state.hasError = true;
+    },
     addNowPlayingMovies: (state, action) => {
       state.nowPlayingMovies = action.payload;
     },
@@ -34,6 +38,7 @@ export const {
   addPopularMovies,
   addTopRatedMovies,
   addUpcomingMovies,
+  setMoviesError,
 } = moviesSlice.actions;
 
 export default moviesSlice.reducer;

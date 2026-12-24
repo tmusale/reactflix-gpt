@@ -1,122 +1,38 @@
-### Reactflix GPT
-
-### Features
-
-    - Login / Sign Up
-      - Sign In / Sign UP form
-      - redirect to browse page
-    - Browse
-      - Header
-      - Main Movie
-        - Trailer in Background
-        - Title & description
-        - MovieSuggestions
-          - MovieLists * N
-    - NetflixGPT
-      - Search Bar
-      - Movie suggestions
-
 # 🎬 Reactflix GPT
 
-Reactflix GPT is a **Netflix-inspired movie streaming web application** built with **React, TailwindCSS, Firebase, Redux, and OpenAI GPT**. It fetches live movie data from **TMDB API** and integrates **AI-powered movie search** using GPT. The app provides a seamless streaming-like experience with authentication, responsive UI, and multi-language GPT-powered recommendations.
+Reactflix GPT is a **movie browsing web app** built with **React, TailwindCSS, Firebase, Redux, and OpenAI GPT**. It fetches live movie data from **TMDB API** and integrates **AI-powered movie search** using GPT. It has email sign-in, a responsive UI and AI movie recommendations.
 
 ---
 
-## 🚀 Features
+## Features
 
-### 🔐 Authentication
+- Email and password sign up / sign in with Firebase Authentication
+- Home page with an autoplaying trailer and Now Playing, Popular, Top Rated and Upcoming rows
+- AI movie search from a plain-language request, with search UI in English, Hindi and Spanish
 
-- Login / Sign Up with Firebase
-- Form validation with error handling
-- Update user profile (display name & profile picture)
-- Persistent session with `onAuthStateChanged`
-- Auto-redirect:
-  - Non-logged-in users → Login Page
-  - Logged-in users → Browse Page
+## Tech stack
 
-### 🎥 Browse Experience
+React (CRA), Redux Toolkit, Tailwind CSS, Firebase Auth, Vercel Functions, TMDB API, OpenAI API
 
-- Responsive **Netflix-like UI** with **TailwindCSS**
-- Header navigation
-- Main movie container with:
-  - Background trailer (autoplay & mute)
-  - Title & description
-- Movie suggestions with reusable **Movie List** & **Movie Card** components
-- Fetches from TMDB:
-  - Now Playing
-  - Popular
-  - Top Rated
-  - Upcoming
+## Architecture
 
-### 🤖 NetflixGPT
+The browser never holds the TMDB or OpenAI keys. It calls two serverless functions:
 
-- AI-powered search using **OpenAI GPT API**
-- Multi-language GPT search support
-- Fetches movie suggestions from TMDB
-- Displays results using reusable Movie List component
+- `GET /api/tmdb` forwards an allowlist of TMDB list and video requests
+- `POST /api/recommend` verifies the Firebase sign-in, applies rate limits, asks OpenAI for titles and looks them up on TMDB
 
----
-
-## 🛠️ Tech Stack
-
-- **React** (CRA)
-- **Redux Toolkit** for state management
-- **TailwindCSS** for styling
-- **Firebase** for Authentication & Hosting
-- **TMDB API** for movie data
-- **YouTube Embed API** for trailers
-- **OpenAI GPT API** for AI-powered search
-
----
-
-## 📂 Project Structure
+## Run locally
 
 ```
-src/
-┣ components/ # Reusable UI components (Header, MovieCard, MovieList, etc.)
-┣ hooks/ # Custom hooks (useNowPlayingMovies, usePopularMovies, etc.)
-┣ store/ # Redux slices (userSlice, movieSlice, gptSlice)
-┣ pages/ # Page-level components (Login, Browse, NetflixGPT)
-┣ utils/ # Constants, API helpers
-┣ App.js # Routing setup
-┣ index.js # Entry point
+npm install
+cp .env.example .env   # then fill in the values
+npx vercel dev
 ```
 
-### Install Dependencies
+`npm start` alone serves only the React app, so `/api` requests fail.
 
-```
-  npm install
-  or
-  yarn install
-```
+## Deploy
 
-### Setup Environment Variables
+Import the repository in Vercel and add the variables from `.env.example` under Project Settings, Environment Variables.
 
-```
-  REACT_APP_OPENAI_KEY=your_openai_api_key
-  REACT_APP_TMDB_API_KEY=your_tmdb_api_key
-```
-
-### Run the Development Server
-
-```
-npm start
-```
-
-### Firebase Setup
-
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Create a new project
-3. Add a web application to your project
-4. Enable Authentication (Email/Password and Google Sign-in)
-5. Get your Firebase configuration:
-   - Go to Project Settings > General
-   - Scroll down to "Your apps" section
-
-### Deployment
-
-```
-  firebase login
-  firebase init
-  firebase deploy
-```
+This product uses the TMDB API but is not endorsed or certified by TMDB.

@@ -14,6 +14,11 @@ function SecondaryContainer() {
        * MovieList - Horror
        */}
       <div className="mt-0 md:-mt-48 relative z-20">
+        {movies.hasError && (
+          <p role="alert" className="px-6 py-4 text-white">
+            Some movies could not be loaded. Refresh to try again.
+          </p>
+        )}
         <MovieList
           title="Now Playing Movies"
           movies={movies.nowPlayingMovies}

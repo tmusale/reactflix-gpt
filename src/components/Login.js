@@ -7,13 +7,11 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
-import { AVATAR_URL, BG_IMG_URL } from "../utils/constants";
+import { AVATAR_URL } from "../utils/constants";
 
 const Login = () => {
-  // const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const [isSignInForm, setIsSignInForm] = useState(true);
@@ -25,13 +23,14 @@ const Login = () => {
 
   const toggleSignInForm = () => {
     setIsSignInForm(!isSignInForm);
+    setErrorMessage(null);
   };
 
   const handleButtonClick = () => {
     const message = checkValidData(
       email.current.value,
       password.current.value,
-      name
+      isSignInForm ? undefined : name.current.value
     );
     setErrorMessage(message);
     if (message) return;
@@ -43,8 +42,7 @@ const Login = () => {
         email.current.value,
         password.current.value
       )
-        .then((userCredential) => {
-          const user = userCredential.user;
+        .then(() => {
           updateProfile(auth.currentUser, {
             displayName: name.current.value,
             photoURL: AVATAR_URL,
@@ -59,7 +57,6 @@ const Login = () => {
                   photoURL: photoURL,
                 })
               );
-              // navigate("/browse");
             })
             .catch((error) => {
               setErrorMessage(error.message);
@@ -77,10 +74,6 @@ const Login = () => {
         email.current.value,
         password.current.value
       )
-        .then((userCredential) => {
-          const user = userCredential.user;
-          // navigate("/browse");
-        })
         .catch((error) => {
           const errorCode = error.code;
           const errorMessage = error.message;
@@ -92,13 +85,7 @@ const Login = () => {
   return (
     <div>
       <Header />
-      <div className="absolute">
-        <img
-          className="h-screen object-cover md:h-auto"
-          src={BG_IMG_URL}
-          alt="bg-img"
-        />
-      </div>
+      <div className="fixed inset-0 bg-gradient-to-br from-red-950 via-black to-black" />
       <form
         onSubmit={(e) => e.preventDefault()}
         className="absolute w-3/4 md:w-4/12 bg-black text-white my-36 p-10 mx-auto right-0 left-0 rounded-lg opacity-85"

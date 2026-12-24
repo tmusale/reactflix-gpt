@@ -1,29 +1,19 @@
-import { useDispatch } from "react-redux";
-import { API_OPTIONS } from "../utils/constants";
-import { addTrailerVideo } from "../utils/moviesSlice";
 import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { fetchTmdb } from "../utils/api";
+import { addTrailerVideo } from "../utils/moviesSlice";
 
 const useMovieTrailer = (movieId) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const getMovieVideos = async () => {
-      if (!movieId) return;
-
-      const response = await fetch(
-        `https://api.themoviedb.org/3/movie/${movieId}/videos?language=en-US`,
-        API_OPTIONS,
-      );
-      const data = await response.json();
-      const filteredData = data.results.filter(
-        (video) => video.type === "Trailer",
-      );
-      const trailer =
-        filteredData.length > 0 ? filteredData[0] : data.results[0];
-      dispatch(addTrailerVideo(trailer || null));
-    };
-
-    getMovieVideos();
+    if (!movieId) return;
+    fetchTmdb(`movie/${movieId}/videos`)
+      .then(({ results = [] }) => {
+        const trailer = results.find((video) => video.type === "Trailer");
+        dispatch(addTrailerVideo(trailer || results[0] || null));
+      })
+      .catch(() => dispatch(addTrailerVideo(null)));
   }, [dispatch, movieId]);
 };
 
